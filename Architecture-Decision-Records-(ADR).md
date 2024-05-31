@@ -45,7 +45,10 @@ Modules will need to access next part of application:
 * GameStage.start(), .stop() методы.
 
 **Decision:**
-Created an endpoint class to install new extensions: IExtension
+
+Created an endpoint to install modules: iSystem.installModule(moduleKey, moduleClass, ...args), init module constructor can apply params: (iSystem, ...args), and have access to all public params of iSystem, to extend them.
+
+Created an endpoint class to extend render functionality: iExtension/iSystem.iExtension
 Class includes methods:
 * registerDrawObject(createInstanceKey, createInstanceMethod) - method for extend DrawObjectFactory,
 creates new object with key createInstanceKey and create instance method createInstanceMethod,
