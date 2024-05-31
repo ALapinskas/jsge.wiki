@@ -1,6 +1,6 @@
 **Date:** Oct 12 2023
 
-**Title:** Add modules functionality and endpoint
+# Add modules functionality / Добавление модульности
 
 **Status:** Done
 
@@ -9,8 +9,9 @@ Current implementation have minimum requirement functionality.
 Required to add optional extended functionality for render spine animations,
 and add possibility to extend render functionality in future,
 such as add custom render objects and their webgl programs.
+Also add and endpoint to install all functionality from one place and have ability to extend other parts of application.
 
-Modules could extend current render system by doing:
+Render can be extended by:
 1. Extend drawObjectFactory to have new drawObjects
 2. Provide information to the IRender on how this objects should be drawn, 
 the webgl programs they should use,
@@ -27,8 +28,9 @@ Modules will need to access next part of application:
 Требуется добавить опциональную расширенную функциональность для рендера spine анимаций,
 а также добавить возможность в будущем расширять функциональность рендера,
 чтобы получить возможность добавлять свои объекты рендера и webgl программы для них.
+Также добавить возможность упаковки данной функциональности в один модуль, для простоты установки и раширения других частей приложения.
 
-Модули должны расширять систему следующим образом:
+Расширения рендера должны делать следущее:
 1. Расширять DrawObjectFactory, для создания экземпляров новых объектов
 2. Сообщать iRender, 
 как эти объекты должны рисоваться, 
@@ -52,7 +54,10 @@ after created, create instance method can be called from drawObjectFactory: this
 * registerRenderInit(method) - метод для регистрации метода инициализации
 * registerObjectRender(objectClassName, objectRenderMethod, objectWebGlDrawProgram) -  method for register render for object with class name objectClassName
 ***
-Добавлен новый класс для установки расширений: IExtension
+
+Добавлена точка установки модулей: iSystem.installModule(moduleKey, moduleClass, ...args), инизиализирующий конструктор класса модуля будет принимать следующие параметры (iSystem, ...args), тем самым получит доступ к всем публичным параметрам iSystem, для добавления новой функциональности.
+
+Добавлен новый класс для расширения рендера: iExtension/iSystem.iExtension
 Класс имеет методы:
 * registerDrawObject(createInstanceKey, createInstanceMethod) - метод для расширения DrawObjectFactory,
 добавляет новый объект с ключом createInstanceKey и методом создания экземпляра createInstanceMethod,
