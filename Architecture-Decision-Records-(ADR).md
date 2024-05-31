@@ -1,7 +1,10 @@
-Date: Oct 12 2023
-Title: Add modules functionality and endpoint
-Status: Done
-Context: Current implementation have minimum requirement functionality.
+**Date:** Oct 12 2023
+
+**Title:** Add modules functionality and endpoint
+
+**Status:** Done
+
+**Context:** Current implementation have minimum requirement functionality.
          Required to add optional extended functionality for render spine animations,
          and add possibility to extend render functionality in future,
          such as add custom render objects and their webgl programs.
